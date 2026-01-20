@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💤 Sleep Tracker</h1>
+            <p>Track your sleep patterns and find your ideal sleeping time</p>
+        </header>
+
+        <div class="main-content">
+            <section class="log-section">
+                <h2>Log Sleep</h2>
+                <form id="sleepForm">
+                    <div class="form-group">
+                        <label for="sleepTime">Time Fell Asleep:</label>
+                        <input type="datetime-local" id="sleepTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wakeTime">Time Woke Up:</label>
+                        <input type="datetime-local" id="wakeTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">How do you feel? (1-10):</label>
+                        <div class="rating-container">
+                            <input type="range" id="rating" min="1" max="10" value="5" required>
+                            <span id="ratingValue">5</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Log Sleep</button>
+                </form>
+            </section>
+
+            <section class="analysis-section">
+                <h2>Sleep Analysis</h2>
+                <div id="stats" class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Entries</h3>
+                        <p id="totalEntries">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Sleep Duration</h3>
+                        <p id="avgDuration">0h 0m</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Rating</h3>
+                        <p id="avgRating">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Best Sleep Time</h3>
+                        <p id="bestSleepTime">-</p>
+                    </div>
+                </div>
+                <div class="recommendations">
+                    <h3>Recommendations</h3>
+                    <div id="recommendations"></div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <h2>Sleep History</h2>
+                <div class="history-controls">
+                    <button id="clearData" class="btn-secondary">Clear All Data</button>
+                </div>
+                <div id="sleepHistory" class="sleep-history"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
