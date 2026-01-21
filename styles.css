@@ -81,6 +81,22 @@ h3 {
     border-color: #667eea;
 }
 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
 .rating-container {
     display: flex;
     align-items: center;
@@ -226,6 +242,15 @@ h3 {
 .entry-details p {
     margin: 5px 0;
     color: #555;
+}
+
+.entry-comments {
+    margin-top: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    font-style: italic;
+    color: #666;
 }
 
 .entry-rating {

@@ -34,6 +34,7 @@ class SleepTracker {
         const sleepTime = document.getElementById('sleepTime').value;
         const wakeTime = document.getElementById('wakeTime').value;
         const rating = parseInt(document.getElementById('rating').value);
+        const comments = document.getElementById('comments').value.trim();
 
         if (!sleepTime || !wakeTime) {
             alert('Please fill in all fields');
@@ -57,7 +58,8 @@ class SleepTracker {
             rating: rating,
             duration: duration,
             sleepHour: sleepDate.getHours(),
-            wakeHour: wakeDate.getHours()
+            wakeHour: wakeDate.getHours(),
+            comments: comments
         };
 
         this.sleepData.push(entry);
@@ -92,6 +94,7 @@ class SleepTracker {
         historyContainer.innerHTML = sortedData.map(entry => {
             const sleepDate = new Date(entry.sleepTime);
             const wakeDate = new Date(entry.wakeTime);
+            const commentsHTML = entry.comments ? `<p class="entry-comments"><strong>Notes:</strong> ${entry.comments}</p>` : '';
 
             return `
                 <div class="sleep-entry">
@@ -99,6 +102,7 @@ class SleepTracker {
                         <p><strong>Sleep:</strong> ${this.formatDateTime(sleepDate)}</p>
                         <p><strong>Wake:</strong> ${this.formatDateTime(wakeDate)}</p>
                         <p><strong>Duration:</strong> ${this.formatDuration(entry.duration)}</p>
+                        ${commentsHTML}
                     </div>
                     <div class="entry-rating">${entry.rating}/10</div>
                     <button class="delete-btn" onclick="sleepTracker.deleteEntry(${entry.id})">Delete</button>
